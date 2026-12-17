@@ -1,0 +1,21 @@
+apiVersion: runtimeenforcer.kubewarden.io/v1alpha1
+kind: WorkloadPolicy
+metadata:
+  labels:
+    runtimeenforcer.kubewarden.io/promoted-from: deploy-web
+  name: deploy-web
+  namespace: example
+spec:
+  mode: protect
+  rulesByContainer:
+    web:
+      executables:
+        allowed:
+          - /usr/bin/python3.14
+          - /usr/bin/bash
+          - /usr/bin/readlink
+          - /usr/bin/dircolors
+          - /usr/bin/script
+          - /usr/bin/tput
+          - /usr/bin/tty
+        foreignRoot: Deny
