@@ -1,0 +1,13 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: fleet-examples
+  namespace: fleet-default
+spec:
+  branch: main
+  correctDrift: {}
+  forceSyncGeneration: 2
+  pollingInterval: 1m0s
+  repo: https://github.com/dgiebert/examples.git
+  paths:
+  - apps/k8s

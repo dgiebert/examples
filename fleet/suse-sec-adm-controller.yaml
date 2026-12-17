@@ -1,0 +1,40 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: HelmOp
+metadata:
+  annotations:
+    catalog.cattle.io/suse-application-collection: 'true'
+  name: suse-sec-adm-controller
+  namespace: fleet-default
+spec:
+  correctDrift:
+    enabled: true
+  defaultNamespace: suse-sec-adm-controller
+  downstreamResources:
+    - kind: Secret
+      name: application-collection-dockerconfig
+  helm:
+    repo: oci://dp.apps.rancher.io/charts/suse-security-admission-controller
+    values:
+      auditScanner:
+        enable: true
+        policyReporter: true
+      global:
+        imagePullSecrets:
+          - application-collection-dockerconfig
+        # Minimal Downstream Config
+        skipNamespaces:
+          - cattle-fleet-system
+          - cattle-impersonation-system
+          - cattle-system
+          - cert-manager
+          - kube-node-lease
+          - kube-public
+          - kube-system
+          - suse-sec-adm-controller
+          - suse-sec-runtime-enforcer
+          - suse-sec-vuln-scanner
+      recommendedPolicies:
+        defaultPolicyMode: monitor
+        enabled: true
+    version: 1.2.0
+  helmSecretName: application-collection

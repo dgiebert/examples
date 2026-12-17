@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: dp.apps.rancher.io/containers/redis:8.10.5-5.1
+    labels:
+      kompose.image-pull-secret: "application-collection"
+    ports:
+      - '6379:6379'
+  web:
+    build:
+      context: .
+      target: builder
+    image: dgiebert/demo
+    labels:
+      kompose.service.expose: "example"
+      # kompose.service.expose.tls-secret: "example-tls"
+    # flask requires SIGINT to stop gracefully
+    # (default stop signal from Compose is SIGTERM)
+    stop_signal: SIGINT
+    ports:
+      - '8000:8000'
+    volumes:
+      - .:/code
+    depends_on:
+      - redis

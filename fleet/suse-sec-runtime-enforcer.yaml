@@ -1,0 +1,25 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: HelmOp
+metadata:
+  annotations:
+    catalog.cattle.io/suse-application-collection: 'true'
+  name: suse-sec-runtime-enforcer
+  namespace: fleet-default
+spec:
+  correctDrift:
+    enabled: true
+  defaultNamespace: suse-sec-runtime-enforcer
+  dependsOn:
+    - name: cert-manager
+    - name: cert-manager-csi-driver
+  downstreamResources:
+    - kind: Secret
+      name: application-collection-dockerconfig
+  helm:
+    repo: oci://dp.apps.rancher.io/charts/suse-security-runtime-enforcer
+    values:
+      global:
+        imagePullSecrets:
+          - application-collection-dockerconfig
+    version: 0.3.1
+  helmSecretName: application-collection

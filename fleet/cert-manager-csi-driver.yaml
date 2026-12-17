@@ -1,0 +1,24 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: HelmOp
+metadata:
+  annotations:
+    catalog.cattle.io/suse-application-collection: 'true'
+  name: cert-manager-csi-driver
+  namespace: fleet-default
+spec:
+  correctDrift:
+    enabled: true
+  defaultNamespace: cert-manager
+  dependsOn:
+    - name: cert-manager
+  downstreamResources:
+    - kind: Secret
+      name: application-collection-dockerconfig
+  helm:
+    repo: oci://dp.apps.rancher.io/charts/cert-manager-csi-driver
+    values:
+      global:
+        imagePullSecrets:
+          - application-collection-dockerconfig
+    version: 0.16.1
+  helmSecretName: fleet-appco-auth-77p2x
