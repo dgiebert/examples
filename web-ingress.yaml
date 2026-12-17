@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -o k8s
+    kompose.service.expose: example
+    kompose.version: 1.38.0 (HEAD)
+  labels:
+    io.kompose.service: web
+  name: web
+spec:
+  rules:
+    - host: example
+      http:
+        paths:
+          - backend:
+              service:
+                name: web
+                port:
+                  number: 8000
+            path: /
+            pathType: Prefix
