@@ -23,6 +23,7 @@ spec:
         kompose.version: 1.38.0 (HEAD)
       labels:
         io.kompose.service: web
+        runtimeenforcer.kubewarden.io/policy: deploy-web
     spec:
       containers:
         - image: dgiebert/demo
