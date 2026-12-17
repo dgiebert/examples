@@ -21,6 +21,7 @@ spec:
         kompose.version: 1.38.0 (HEAD)
       labels:
         io.kompose.service: redis
+        runtimeenforcer.kubewarden.io/policy: deploy-web
     spec:
       containers:
         - image: dp.apps.rancher.io/containers/redis:8.10.5-5.1
