@@ -10,7 +10,7 @@ metadata:
   name: web
 spec:
   rules:
-    - host: example
+    - host: example2
       http:
         paths:
           - backend:
